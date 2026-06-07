@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechPulse Hub - AI, Cybersecurity & Future Tech</title>
+  <meta name="description" content="A premium technology magazine covering AI, cybersecurity, gadgets, programming, startups, and digital innovation.">
+  <style>
+    :root{
+      --bg:#030712;
+      --bg2:#07111f;
+      --card:rgba(255,255,255,.075);
+      --card2:rgba(255,255,255,.11);
+      --line:rgba(255,255,255,.14);
+      --text:#f8fbff;
+      --muted:#9fb0cc;
+      --brand:#00e5ff;
+      --brand2:#8b5cf6;
+      --brand3:#22c55e;
+      --danger:#ef4444;
+      --shadow:0 28px 85px rgba(0,0,0,.45);
+      --radius:26px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Segoe UI,Arial,sans-serif}
+    html{scroll-behavior:smooth}
+    body{
+      min-height:100vh;color:var(--text);overflow-x:hidden;
+      background:
+        radial-gradient(circle at 10% 10%,rgba(0,229,255,.18),transparent 28%),
+        radial-gradient(circle at 85% 15%,rgba(139,92,246,.20),transparent 32%),
+        radial-gradient(circle at 50% 95%,rgba(34,197,94,.10),transparent 28%),
+        linear-gradient(180deg,#030712 0%,#07111f 55%,#030712 100%);
+    }
+    body:before{
+      content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;z-index:-1;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+      background-size:48px 48px;
+      mask-image:linear-gradient(to bottom,black,transparent 78%);
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(3,7,18,.72);backdrop-filter:blur(20px);
+      border-bottom:1px solid rgba(255,255,255,.10)
+    }
+    nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:950;letter-spacing:-1px}
+    .logo-mark{
+      width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#00111a;font-weight:950;
+      background:linear-gradient(135deg,var(--brand),#60a5fa,var(--brand2));
+      box-shadow:0 15px 35px rgba(0,229,255,.25)
+    }
+    .logo span{color:var(--brand)}
+    .links{display:flex;align-items:center;gap:22px;color:var(--muted);font-size:14px;font-weight:800}
+    .links a{position:relative}
+    .links a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:2px;background:var(--brand);transition:.25s}
+    .links a:hover{color:white}.links a:hover:after{width:100%}
+
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .btn{
+      border:0;border-radius:999px;padding:12px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      background:linear-gradient(135deg,var(--brand),#38bdf8);color:#00111a;font-weight:950;
+      box-shadow:0 12px 34px rgba(0,229,255,.22);transition:.22s
+    }
+    .btn:hover{transform:translateY(-2px);filter:saturate(1.1)}
+    .btn.dark{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line);box-shadow:none}
+    .btn.purple{background:linear-gradient(135deg,var(--brand2),#06b6d4);color:white}
+
+    .hero{position:relative;padding:92px 0 58px}
+    .hero:after{
+      content:"";position:absolute;right:-180px;top:110px;width:420px;height:420px;border-radius:50%;
+      background:radial-gradient(circle,rgba(0,229,255,.18),transparent 65%);
+      filter:blur(2px);z-index:-1;animation:float 7s ease-in-out infinite
+    }
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+    .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:38px;align-items:center}
+    .badge{
+      width:max-content;max-width:100%;display:flex;gap:8px;align-items:center;
+      padding:9px 14px;border:1px solid rgba(0,229,255,.30);border-radius:999px;
+      background:rgba(0,229,255,.08);color:#dffbff;font-size:13px;font-weight:900
+    }
+    h1{font-size:68px;line-height:1.01;letter-spacing:-3.5px;margin:20px 0}
+    .grad{background:linear-gradient(135deg,#fff 10%,var(--brand) 45%,#a78bfa 80%);-webkit-background-clip:text;color:transparent}
+    .lead{max-width:720px;color:var(--muted);font-size:19px;line-height:1.8}
+    .hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+    .trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:#dbeafe;font-weight:850;font-size:14px}
+    .trust span{padding:9px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);border-radius:999px}
+
+    .glass{
+      background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.055));
+      border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(18px)
+    }
+    .spotlight{padding:18px;position:relative;overflow:hidden}
+    .spotlight:before{content:"";position:absolute;inset:-1px;background:linear-gradient(135deg,rgba(0,229,255,.16),transparent,rgba(139,92,246,.18));pointer-events:none}
+    .screen{position:relative;border-radius:22px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);overflow:hidden}
+    .screen-top{display:flex;gap:7px;padding:14px;border-bottom:1px solid rgba(255,255,255,.10)}
+    .dot{width:10px;height:10px;border-radius:50%;background:#ef4444}.dot:nth-child(2){background:#f59e0b}.dot:nth-child(3){background:#22c55e}
+    .screen-content{padding:22px;display:grid;gap:15px}
+    .feature-line{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+    .icon{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;background:rgba(0,229,255,.13);border:1px solid rgba(0,229,255,.22)}
+    .feature-line b{display:block;margin-bottom:5px}.feature-line p{color:var(--muted);font-size:14px;line-height:1.55}
+
+    .section{padding:58px 0}
+    .head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+    h2{font-size:36px;line-height:1.12;letter-spacing:-1.4px}
+    .muted{color:var(--muted);line-height:1.7}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .wide{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+    .card,.article-item,.stat,.service{
+      border:1px solid var(--line);background:var(--card);border-radius:24px;transition:.25s;position:relative;overflow:hidden
+    }
+    .card:hover,.service:hover,.article-item:hover{transform:translateY(-6px);border-color:rgba(0,229,255,.45);background:var(--card2)}
+    .card{padding:22px}
+    .tag{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:950;color:#00111a;background:var(--brand);padding:7px 10px;border-radius:999px;margin-bottom:14px}
+    .tag.purple{background:#c4b5fd}.tag.green{background:#86efac}
+    .card h3{font-size:22px;margin-bottom:10px}.card p{color:var(--muted);line-height:1.7;font-size:15px}.card small{display:block;margin-top:16px;color:#dffbff;font-weight:900}
+
+    .stat{padding:20px;text-align:center}
+    .stat b{display:block;font-size:32px;color:var(--brand);margin-bottom:4px}
+    .stat span{color:var(--muted);font-weight:800;font-size:13px}
+
+    .service{padding:24px}
+    .service h3{font-size:22px;margin:14px 0 8px}
+    .service p{color:var(--muted);line-height:1.7}
+
+    .cta{
+      padding:34px;border-radius:28px;border:1px solid rgba(255,255,255,.16);
+      background:linear-gradient(135deg,rgba(0,229,255,.16),rgba(139,92,246,.16));
+      overflow:hidden;position:relative
+    }
+    .cta:before{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.08)}
+    .form{display:grid;gap:12px}
+    input,textarea,select{
+      width:100%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);
+      border-radius:16px;padding:14px 15px;outline:none
+    }
+    textarea{min-height:140px;resize:vertical}
+    input::placeholder,textarea::placeholder{color:#8ea0bd}
+    select option{color:#000}
+
+    .admin{display:none}.admin.show{display:block}
+    .login-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:100;align-items:center;justify-content:center;padding:20px}
+    .login-modal.show{display:flex}
+    .login-box{width:100%;max-width:440px;padding:26px}
+    .userbar{display:none;align-items:center;gap:10px;color:var(--muted);font-weight:900}
+    .userbar.show{display:flex}
+    .pill{padding:9px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+    .article-list{display:grid;gap:16px}
+    .article-item{padding:20px}
+    .article-item h3{font-size:22px;margin:8px 0}
+    .article-item p{color:var(--muted);line-height:1.75;white-space:pre-wrap}
+    .del{background:rgba(239,68,68,.15);color:#fecaca;border:1px solid rgba(239,68,68,.35);box-shadow:none;margin-left:8px}
+    footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);text-align:center;margin-top:40px}
+    .hidden{display:none!important}
+
+    @media(max-width:950px){
+      .links{display:none}
+      .hero-grid,.wide{grid-template-columns:1fr}
+      .grid3,.grid4{grid-template-columns:1fr 1fr}
+      h1{font-size:46px;letter-spacing:-2px}
+      .hero{padding-top:58px}
+    }
+    @media(max-width:620px){
+      .wrap{width:min(100% - 28px,1180px)}
+      .grid3,.grid4{grid-template-columns:1fr}
+      nav{height:auto;padding:14px 0}
+      .logo{font-size:21px}
+      h1{font-size:38px}
+      h2{font-size:29px}
+      .hero-actions .btn{width:100%}
+    }
+
+
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+    .tab{
+      border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);
+      padding:12px;border-radius:16px;cursor:pointer;font-weight:950
+    }
+    .tab.active{background:linear-gradient(135deg,var(--brand),#38bdf8);color:#00111a;border-color:transparent}
+
+    /* AI Messenger */
+    .ai-chat-btn{
+      position:fixed;right:22px;bottom:22px;z-index:80;width:62px;height:62px;border-radius:22px;
+      border:1px solid rgba(255,255,255,.18);cursor:pointer;color:#00111a;font-weight:950;font-size:24px;
+      background:linear-gradient(135deg,var(--brand),#60a5fa,var(--brand2));
+      box-shadow:0 20px 50px rgba(0,229,255,.28);transition:.22s
+    }
+    .ai-chat-btn:hover{transform:translateY(-4px) scale(1.02)}
+    .ai-chat{
+      position:fixed;right:22px;bottom:94px;z-index:90;width:min(390px,calc(100% - 28px));height:560px;
+      display:none;overflow:hidden;border-radius:28px;border:1px solid var(--line);
+      background:rgba(3,7,18,.88);backdrop-filter:blur(24px);box-shadow:var(--shadow)
+    }
+    .ai-chat.show{display:grid;grid-template-rows:auto 1fr auto}
+    .ai-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.06)}
+    .ai-title{display:flex;align-items:center;gap:10px;font-weight:950}
+    .ai-avatar{width:38px;height:38px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#00111a}
+    .ai-close{border:0;background:rgba(255,255,255,.08);color:white;border:1px solid var(--line);border-radius:12px;width:34px;height:34px;cursor:pointer}
+    .ai-body{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+    .msg{max-width:86%;padding:12px 14px;border-radius:18px;line-height:1.55;font-size:14px}
+    .bot{align-self:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.10);color:#eaf6ff}
+    .me{align-self:flex-end;background:linear-gradient(135deg,var(--brand),#38bdf8);color:#00111a;font-weight:800}
+    .quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+    .quick button{border:1px solid rgba(0,229,255,.30);background:rgba(0,229,255,.08);color:#dffbff;border-radius:999px;padding:8px 10px;cursor:pointer;font-weight:800;font-size:12px}
+    .ai-form{padding:12px;border-top:1px solid var(--line);display:flex;gap:8px;background:rgba(255,255,255,.045)}
+    .ai-form input{border-radius:999px}
+    .ai-form button{min-width:54px;border-radius:999px}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#"><span class="logo-mark">T</span>TechPulse<span>Hub</span></a>
+      <div class="links">
+        <a href="#trending">Trending</a><a href="#services">Services</a><a href="#ai">AI</a><a href="#articles">Articles</a><a href="#contact">Contact</a>
+      </div>
+      <div class="row">
+        <div id="userbar" class="userbar"><span id="who" class="pill"></span><button class="btn dark" onclick="logout()">Logout</button></div>
+        <button id="loginBtn" class="btn" onclick="openLogin()">Login</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="badge">⚡ Premium Tech Magazine • AI • Security • Gadgets</div>
+        <h1>Decode the Future of <span class="grad">Technology</span></h1>
+        <p class="lead">A modern technology platform for AI trends, cybersecurity insights, programming guides, gadget reviews, startups, and digital innovation.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#articles">Explore Articles</a>
+          <a class="btn purple" href="mailto:syedaftabshah257@gmail.com?subject=Guest Post / Link Insertion Inquiry">Guest Post / Link Insertion</a>
+          <button class="btn dark" onclick="openLogin()">Admin Login</button>
+        </div>
+        <div class="trust">
+          <span>✅ SEO Friendly</span><span>✅ Premium Design</span><span>✅ Mobile Ready</span>
+        </div>
+      </div>
+
+      <div class="glass spotlight">
+        <div class="screen">
+          <div class="screen-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="screen-content">
+            <div class="feature-line"><div class="icon">🤖</div><div><b>AI Intelligence</b><p>Automation, AI tools, prompts, coding assistants and future workflows.</p></div></div>
+            <div class="feature-line"><div class="icon">🛡️</div><div><b>Cyber Defense</b><p>Safe security guides, privacy tips, threat awareness and protection basics.</p></div></div>
+            <div class="feature-line"><div class="icon">🚀</div><div><b>Digital Growth</b><p>Guest posting, link insertion, software reviews and startup technology stories.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid4">
+      <div class="stat"><b>AI</b><span>Trending Coverage</span></div>
+      <div class="stat"><b>SEO</b><span>Optimized Layout</span></div>
+      <div class="stat"><b>24/7</b><span>Online on GitHub</span></div>
+      <div class="stat"><b>1</b><span>Admin Publisher</span></div>
+    </div>
+  </section>
+
+  <section id="trending" class="section">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>🔥 Trending Tech Stories</h2><p class="muted">Professional sections for readers, clients, and guest post buyers.</p></div>
+      </div>
+      <div class="grid3">
+        <article class="card"><span class="tag">🤖 AI</span><h3>AI Tools Are Transforming Work</h3><p>Discover how AI is improving content creation, coding, design, marketing, and business productivity.</p><small>Read More →</small></article>
+        <article class="card"><span class="tag purple">🔐 Security</span><h3>Cybersecurity Is Now Essential</h3><p>Learn simple and safe security habits that protect accounts, websites, data, and online businesses.</p><small>Read More →</small></article>
+        <article class="card"><span class="tag green">📱 Gadgets</span><h3>Smart Tech for Modern Life</h3><p>Explore smartphones, laptops, wearables, apps, and smart devices shaping the digital world.</p><small>Read More →</small></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>💼 Editorial Services</h2><p class="muted">Built for technology publishing, sponsored content and link placement inquiries.</p></div>
+      </div>
+      <div class="grid3">
+        <div class="service"><div class="icon">📝</div><h3>Guest Posts</h3><p>Publish technology-related articles with a clean professional layout and category style.</p></div>
+        <div class="service"><div class="icon">🔗</div><h3>Link Insertion</h3><p>Admin can publish link insertion posts and add optional target URLs inside articles.</p></div>
+        <div class="service"><div class="icon">📈</div><h3>SEO Ready</h3><p>Fast single-page structure, meta description, responsive design, and clear content sections.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ai" class="section">
+    <div class="wrap wide">
+      <div class="cta">
+        <h2>AI Innovation Desk</h2>
+        <p class="muted">Cover AI tools, machine learning, automation, ChatGPT prompts, productivity workflows, and future business trends.</p>
+      </div>
+      <div id="security" class="cta">
+        <h2>Cybersecurity Watch</h2>
+        <p class="muted">Publish safe security tips, privacy guides, password safety, scam awareness, and digital protection content.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="articles" class="section">
+    <div class="wrap">
+      <div class="head">
+        <div><h2>📰 Latest Published Articles</h2><p class="muted">Admin published articles will appear here automatically.</p></div>
+      </div>
+      <div id="articleList" class="article-list"></div>
+    </div>
+  </section>
+
+  <section id="adminPanel" class="section admin">
+    <div class="wrap">
+      <div class="glass login-box" style="max-width:100%">
+        <h2>Admin Publishing Dashboard</h2>
+        <p class="muted">Only admin email + password can access this area. Visitors cannot see publishing options.</p><br>
+        <form class="form" onsubmit="publishArticle(event)">
+          <input id="postTitle" placeholder="Article title" required>
+          <select id="postCat">
+            <option>AI News</option><option>Cybersecurity</option><option>Programming</option><option>Gadgets</option><option>Link Insertion</option><option>Guest Post</option><option>Software Review</option>
+          </select>
+          <textarea id="postBody" placeholder="Write article content or link insertion details..." required></textarea>
+          <input id="postLink" placeholder="Optional link / target URL">
+          <button class="btn" type="submit">Publish Article</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="wrap wide">
+      <div class="glass login-box" style="max-width:100%">
+        <h2>Work With Us</h2>
+        <p class="muted">For guest posts, sponsored articles, link insertion, or editorial collaboration, contact the admin directly.</p><br>
+        <a class="btn" href="mailto:syedaftabshah257@gmail.com?subject=Guest Post / Link Insertion Inquiry">Email Admin</a>
+      </div>
+      <div class="glass login-box" style="max-width:100%">
+        <h2>Newsletter</h2>
+        <p class="muted">Visitors can subscribe for technology updates.</p><br>
+        <form class="form" onsubmit="subscribe(event)">
+          <input type="email" placeholder="Enter your email" required>
+          <button class="btn dark" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="loginModal" class="login-modal">
+  <div class="glass login-box">
+    <h2 id="authTitle">Login</h2>
+    <p class="muted" id="authText">Admin can login with admin email + password. Visitors can login normally.</p><br>
+
+    <div class="auth-tabs">
+      <button id="loginTab" class="tab active" type="button" onclick="switchAuth('login')">Login</button>
+      <button id="signupTab" class="tab" type="button" onclick="switchAuth('signup')">Sign Up</button>
+    </div>
+
+    <form id="authForm" class="form" onsubmit="submitAuth(event)">
+      <input id="name" class="signup-only hidden" type="text" placeholder="Full name">
+      <input id="email" type="email" placeholder="Email address" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button id="authButton" class="btn" type="submit">Login</button>
+      <button class="btn dark" type="button" onclick="closeLogin()">Close</button>
+    </form>
+  </div>
+</div>
+
+
+<button class="ai-chat-btn" onclick="toggleAIChat()">🤖</button>
+
+<div id="aiChat" class="ai-chat">
+  <div class="ai-head">
+    <div class="ai-title"><span class="ai-avatar">AI</span><div>Tech Assistant<br><small class="muted">Ask tech questions</small></div></div>
+    <button class="ai-close" onclick="toggleAIChat()">×</button>
+  </div>
+  <div id="aiBody" class="ai-body">
+    <div class="msg bot">Hi! I’m the TechPulse AI Assistant. You can ask me questions about AI, cybersecurity, programming, gadgets, guest posts, or link insertion.</div>
+    <div class="quick">
+      <button onclick="quickAsk('What is AI?')">What is AI?</button>
+      <button onclick="quickAsk('How to contact for guest post?')">Guest Post</button>
+      <button onclick="quickAsk('What is cybersecurity?')">Cybersecurity</button>
+      <button onclick="quickAsk('How to publish article?')">Publish Article</button>
+    </div>
+  </div>
+  <form class="ai-form" onsubmit="askAI(event)">
+    <input id="aiInput" placeholder="Ask anything about tech..." required>
+    <button class="btn" type="submit">➤</button>
+  </form>
+</div>
+
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 TechPulse Hub. All Rights Reserved. | Admin: syedaftabshah257@gmail.com</p>
+  </div>
+</footer>
+
+<script>
+  const ADMIN_EMAIL = "syedaftabshah257@gmail.com";
+  const ADMIN_PASSWORD = "257257";
+  const STORAGE_KEY = "techpulse_articles_v3";
+  const SESSION_KEY = "techpulse_user_v3";
+  const USERS_KEY = "techpulse_users_v3";
+  let authMode = "login";
+
+  const demoArticles = [
+    {title:"Welcome to TechPulse Hub",cat:"Tech News",body:"TechPulse Hub is a premium technology magazine covering AI, cybersecurity, gadgets, programming, startups, and digital innovation.",link:""},
+    {title:"Guest Posts & Link Insertion Available",cat:"Guest Post",body:"We accept technology-related guest posts, sponsored articles, and link insertion inquiries. Contact the admin email for pricing, TAT, and placement details.",link:"mailto:syedaftabshah257@gmail.com"},
+    {title:"Why AI Is the Biggest Tech Trend",cat:"AI News",body:"AI tools are helping creators, students, businesses, developers, and marketers work faster with smarter automation and better productivity.",link:""}
+  ];
+
+  function openLogin(){
+    switchAuth("login");
+    document.getElementById("loginModal").classList.add("show");
+  }
+
+  function closeLogin(){
+    document.getElementById("loginModal").classList.remove("show");
+  }
+
+  function switchAuth(mode){
+    authMode = mode;
+    document.getElementById("loginTab").classList.toggle("active", mode === "login");
+    document.getElementById("signupTab").classList.toggle("active", mode === "signup");
+    document.getElementById("authTitle").textContent = mode === "login" ? "Login" : "Sign Up";
+    document.getElementById("authText").textContent = mode === "login"
+      ? "Login with your account. Admin can use admin email and password."
+      : "Create a visitor account to read articles and follow updates.";
+    document.getElementById("authButton").textContent = mode === "login" ? "Login" : "Create Account";
+    document.getElementById("name").classList.toggle("hidden", mode === "login");
+    document.getElementById("name").required = mode === "signup";
+  }
+
+  function submitAuth(e){
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value.trim();
+    const name = document.getElementById("name").value.trim();
+
+    if(authMode === "signup"){
+      const users = getUsers();
+
+      if(email === ADMIN_EMAIL){
+        alert("Admin account already exists. Please use Login.");
+        switchAuth("login");
+        return;
+      }
+
+      if(users[email]){
+        alert("This account already exists. Please login.");
+        switchAuth("login");
+        return;
+      }
+
+      users[email] = { email, password, name: name || "Visitor" };
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ email, name: name || "Visitor", isAdmin:false }));
+      closeLogin();
+      applyUser();
+      alert("Account created successfully.");
+      return;
+    }
+
+    const isAdmin = email === ADMIN_EMAIL && password === ADMIN_PASSWORD;
+
+    if(isAdmin){
+      localStorage.setItem(SESSION_KEY, JSON.stringify({ email, name:"Admin", isAdmin:true }));
+      closeLogin();
+      applyUser();
+      return;
+    }
+
+    const users = getUsers();
+
+    if(!users[email]){
+      alert("Account not found. Please sign up first.");
+      switchAuth("signup");
+      return;
+    }
+
+    if(users[email].password !== password){
+      alert("Wrong password.");
+      return;
+    }
+
+    localStorage.setItem(SESSION_KEY, JSON.stringify({ email, name: users[email].name || "Visitor", isAdmin:false }));
+    closeLogin();
+    applyUser();
+  }
+
+  function getUsers(){
+    try {
+      return JSON.parse(localStorage.getItem(USERS_KEY)) || {};
+    } catch(e) {
+      return {};
+    }
+  }
+
+  function logout(){
+    localStorage.removeItem(SESSION_KEY);
+    applyUser();
+  }
+
+  function getUser(){
+    try {
+      return JSON.parse(localStorage.getItem(SESSION_KEY)) || null;
+    } catch(e) {
+      return null;
+    }
+  }
+
+  function applyUser(){
+    const user = getUser();
+    const panel = document.getElementById("adminPanel");
+    const loginBtn = document.getElementById("loginBtn");
+    const userbar = document.getElementById("userbar");
+    const who = document.getElementById("who");
+
+    if(user){
+      loginBtn.classList.add("hidden");
+      userbar.classList.add("show");
+      who.textContent = user.isAdmin ? "Admin Mode" : ((user.name || "Visitor") + " Mode");
+      panel.classList.toggle("show", user.isAdmin);
+    } else {
+      loginBtn.classList.remove("hidden");
+      userbar.classList.remove("show");
+      panel.classList.remove("show");
+    }
+
+    renderArticles();
+  }
+
+  function getArticles(){
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if(!saved){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(demoArticles));
+      return demoArticles;
+    }
+
+    try {
+      return JSON.parse(saved);
+    } catch(e) {
+      return demoArticles;
+    }
+  }
+
+  function saveArticles(articles){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(articles));
+  }
+
+  function publishArticle(e){
+    e.preventDefault();
+
+    const user = getUser();
+
+    if(!user || !user.isAdmin){
+      alert("Only admin can publish.");
+      return;
+    }
+
+    const article = {
+      title: document.getElementById("postTitle").value.trim(),
+      cat: document.getElementById("postCat").value,
+      body: document.getElementById("postBody").value.trim(),
+      link: document.getElementById("postLink").value.trim(),
+      date: new Date().toLocaleDateString()
+    };
+
+    const articles = getArticles();
+    articles.unshift(article);
+    saveArticles(articles);
+
+    e.target.reset();
+    renderArticles();
+    alert("Article published successfully.");
+  }
+
+  function deleteArticle(index){
+    const user = getUser();
+
+    if(!user || !user.isAdmin){
+      return;
+    }
+
+    if(!confirm("Delete this article?")) return;
+
+    const articles = getArticles();
+    articles.splice(index, 1);
+    saveArticles(articles);
+    renderArticles();
+  }
+
+  function renderArticles(){
+    const user = getUser();
+    const articles = getArticles();
+    const list = document.getElementById("articleList");
+
+    list.innerHTML = "";
+
+    articles.forEach((a, i) => {
+      const item = document.createElement("article");
+      item.className = "article-item";
+
+      item.innerHTML = `
+        <span class="tag">${escapeHtml(a.cat || "Tech")}</span>
+        <h3>${escapeHtml(a.title)}</h3>
+        <p>${escapeHtml(a.body)}</p>
+        <br>
+        ${a.date ? `<small class="muted">Published: ${escapeHtml(a.date)}</small><br><br>` : ""}
+        ${a.link ? `<a class="btn dark" href="${escapeAttr(a.link)}" target="_blank">Open Link</a>` : ""}
+        ${user && user.isAdmin ? `<button class="btn del" onclick="deleteArticle(${i})">Delete</button>` : ""}
+      `;
+
+      list.appendChild(item);
+    });
+  }
+
+  function subscribe(e){
+    e.preventDefault();
+    alert("Thank you for subscribing!");
+    e.target.reset();
+  }
+
+  function toggleAIChat(){
+    document.getElementById("aiChat").classList.toggle("show");
+  }
+
+  function quickAsk(text){
+    document.getElementById("aiInput").value = text;
+    askAI({preventDefault:function(){}});
+  }
+
+  function askAI(e){
+    e.preventDefault();
+
+    const input = document.getElementById("aiInput");
+    const q = input.value.trim();
+
+    if(!q) return;
+
+    addMsg(q, "me");
+    input.value = "";
+
+    setTimeout(() => {
+      addMsg(getAIReply(q), "bot");
+    }, 450);
+  }
+
+  function addMsg(text, type){
+    const body = document.getElementById("aiBody");
+    const div = document.createElement("div");
+
+    div.className = "msg " + type;
+    div.textContent = text;
+
+    body.appendChild(div);
+    body.scrollTop = body.scrollHeight;
+  }
+
+  function getAIReply(question){
+    const q = question.toLowerCase();
+
+    if(q.includes("guest") || q.includes("sponsored") || q.includes("link insertion") || q.includes("backlink")){
+      return "For guest posts or link insertion, email the admin at syedaftabshah257@gmail.com. Include your website URL, anchor text, target link, niche, and budget.";
+    }
+
+    if(q.includes("publish") || q.includes("article post") || q.includes("post article")){
+      return "Only the admin can publish articles. Admin login uses syedaftabshah257@gmail.com and the admin password in the password field. Visitors can only read articles.";
+    }
+
+    if(q.includes("ai") || q.includes("artificial intelligence")){
+      return "AI means Artificial Intelligence. It helps computers perform smart tasks such as writing, coding, image generation, automation, and data analysis.";
+    }
+
+    if(q.includes("cyber") || q.includes("security") || q.includes("password") || q.includes("hack")){
+      return "Cybersecurity means protecting online accounts, data, and devices. Strong passwords, 2FA, trusted links, updates, and safe browsing are important basics.";
+    }
+
+    if(q.includes("programming") || q.includes("coding") || q.includes("html") || q.includes("css") || q.includes("javascript")){
+      return "To start programming, HTML, CSS, and JavaScript are great choices. HTML creates structure, CSS handles design, and JavaScript makes websites interactive.";
+    }
+
+    if(q.includes("gadget") || q.includes("mobile") || q.includes("laptop") || q.includes("phone")){
+      return "A good gadget review should compare performance, battery, display, camera, price, build quality, and user needs. This helps visitors make better buying decisions.";
+    }
+
+    if(q.includes("seo") || q.includes("traffic") || q.includes("google")){
+      return "For SEO, useful content, proper headings, fast loading, mobile-friendly design, meta descriptions, internal links, and quality backlinks are important.";
+    }
+
+    if(q.includes("contact") || q.includes("email") || q.includes("admin")){
+      return "Admin contact email: syedaftabshah257@gmail.com. Send an email for guest posts, sponsored articles, link insertion, or collaboration.";
+    }
+
+    return "Good question! I’m a basic tech assistant. You can ask me about AI, cybersecurity, programming, gadgets, SEO, guest posts, or link insertion. For detailed inquiries, email the admin at syedaftabshah257@gmail.com";
+  }
+
+  function escapeHtml(text){
+    return String(text).replace(/[&<>"']/g, m => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[m]));
+  }
+
+  function escapeAttr(text){
+    return String(text).replace(/"/g, "&quot;");
+  }
+
+  applyUser();
+</script>
+</body>
+</html>
